@@ -35,11 +35,12 @@
     <div class="wrap">
       <!--
         Scritta sulla build 106 dell'app (tag build-106 nel repo dell'app) e
-        sul suo server di sincronizzazione (server/ nello stesso commit).
+        sul suo server di sincronizzazione (server/ nello stesso commit), con la
+        dashboard web (lib/web/ e tool/web_deploy/ nel repo dell'app, W5).
         Tienila allineata a ../privacy.html, data di entrata in vigore compresa.
       -->
       <h1>Informativa sulla privacy</h1>
-      <p class="meta">Unforgettable Things per Android. In vigore dal 6 novembre 2026.</p>
+      <p class="meta">Unforgettable Things per Android. In vigore dal 18 dicembre 2026.</p>
 
       <div class="summary">
         <p><strong>In breve.</strong> Nessuna pubblicità, nessun analytics, nessun tracciamento. Senza sincronizzazione, tutto ciò che aggiungi resta sul tuo telefono, e ne esce solo quando sei tu a esportare o condividere qualcosa.</p>
@@ -48,7 +49,7 @@
 
       <h2 id="who">Chi è responsabile</h2>
       <p>Unforgettable Things è sviluppata da Giacomo Garabello, sviluppatore indipendente con sede in Italia. Sono il titolare del trattamento dei dati descritti in questa informativa, ai sensi del Regolamento generale sulla protezione dei dati dell'UE (GDPR). Qui sotto, "io" indica lo sviluppatore.</p>
-      <p>Questa informativa riguarda l'app per Android, il suo server di sincronizzazione su sync.unforgettablethings.app e questo sito. Puoi contattarmi a <a href="mailto:feedback@unforgettablethings.app">feedback@unforgettablethings.app</a>.</p>
+      <p>Questa informativa riguarda l'app per Android, il suo server di sincronizzazione su sync.unforgettablethings.app, la sua dashboard web su app.unforgettablethings.app e questo sito. Puoi contattarmi a <a href="mailto:feedback@unforgettablethings.app">feedback@unforgettablethings.app</a>.</p>
 
       <h2 id="phone">Cosa tiene l'app sul tuo telefono</h2>
       <p>Tutto ciò che segue è conservato nella memoria privata dell'app sul tuo telefono. Senza sincronizzazione, io non ne ho una copia e non ho modo di vederlo.</p>
@@ -124,6 +125,20 @@
       <p>Un invito è un link che vale una volta sola, entro 3 giorni. Porta con sé la chiave della famiglia dopo il simbolo #, una parte del link che browser e app non inviano mai a un server, quindi non la vede né il server di sincronizzazione né questo sito. Chiunque apra il link in tempo può entrare e leggere il catalogo della famiglia, quindi invialo solo alla persona che vuoi invitare.</p>
       <p>Il proprietario può togliere dei membri. Quando qualcuno esce o viene tolto, ciò che ha condiviso resta alla famiglia, e la copia del catalogo sui suoi telefoni resta a lui.</p>
 
+      <h2 id="web">La dashboard web</h2>
+      <p>Le famiglie con la sincronizzazione possono consultare il catalogo anche dal browser, su <a href="https://app.unforgettablethings.app">app.unforgettablethings.app</a>. È in sola lettura: lì non si può aggiungere, modificare o eliminare nulla, e non si può comprare nulla.</p>
+      <ul>
+        <li><strong>L'accesso.</strong> La pagina mostra il pulsante di accesso di Google, caricato da Google. Come con l'app, il server di sincronizzazione verifica l'accesso con Google e conserva l'ID del tuo account Google e il tuo indirizzo email. L'accesso da un browser può solo leggere i file della tua famiglia, e smette di funzionare dopo 30 giorni senza uso.</li>
+        <li><strong>La chiave.</strong> Per aprire i tuoi file, la pagina chiede a Google l'accesso alla cartella nascosta dell'app nel tuo Drive, e da lì legge la chiave della tua famiglia, come fa un telefono nuovo. La chiave non arriva mai al server.</li>
+        <li><strong>Decifrato solo nel tuo browser.</strong> La pagina scarica i file cifrati della tua famiglia e li decifra nella memoria del browser. Il catalogo non viene salvato sul computer. Le foto che apri restano nella cache del browser ancora cifrate, così non vengono scaricate di nuovo, e senza la chiave non si possono vedere.</li>
+        <li><strong>Cosa conserva il browser.</strong> Un ID casuale per quel browser e le foto cifrate. Con Ricorda questo computer spuntato (è spento finché non lo spunti), anche il tuo accesso e la chiave della tua famiglia, protetti con una chiave che il browser crea e non lascia mai uscire, nemmeno verso la pagina, per al massimo 30 giorni senza uso. Esci li elimina tutti dal browser.</li>
+        <li><strong>Cosa conserva il server.</strong> Lo stesso che per un telefono: un ID casuale per il browser, quando ha effettuato l'accesso, l'ultimo giorno in cui si è collegato e un hash del suo accesso.</li>
+        <li><strong>La tua immagine del profilo</strong> viene mostrata dai server di Google nel menu dell'account della pagina.</li>
+        <li><strong>Hosting.</strong> Cloudflare distribuisce i file della pagina e, come per il server, può trattare il tuo indirizzo IP per consegnarli. Non registro le visite. La pagina non ha cookie, analisi statistiche né script, a parte l'accesso di Google.</li>
+      </ul>
+      <h3>Di cosa ti devi fidare</h3>
+      <p>Il codice di una pagina web arriva dal suo indirizzo a ogni visita. Quindi chi potesse cambiare ciò che app.unforgettablethings.app distribuisce potrebbe inviare codice che legge la chiave della tua famiglia. Per renderlo difficile, gli account che pubblicano la pagina (Cloudflare, GitHub e Google Cloud) usano l'accesso in due passaggi; la pagina viene compilata e pubblicata solo dal ramo principale del codice dell'app; e non carica script di terzi a parte l'accesso di Google, e tutto il resto, motore grafico compreso, dal proprio indirizzo. Se preferisci non affidare la chiave a una pagina web, usa l'app: la dashboard è facoltativa.</p>
+
       <h2 id="subscription">L'abbonamento</h2>
       <p>La sincronizzazione si acquista tramite Google Play, mensile o annuale, e l'abbonamento di un membro vale per tutta la famiglia. Il pagamento lo gestisce Google, quindi io non vedo mai i dati della tua carta o del tuo conto.</p>
       <p>Quando acquisti, l'app passa a Google Play l'ID casuale del tuo account di sincronizzazione (non la tua email), per collegare l'acquisto al tuo account. Il server verifica ogni acquisto con Google Play e lo conferma, e Google Play avvisa il server di rinnovi, disdette e rimborsi man mano che avvengono. Google mi fornisce anche i report di vendita e un riepilogo di ogni ordine, con dati come il numero d'ordine, il piano, il prezzo, la data e il paese, che conservo per il tempo richiesto dalle norme fiscali. Google gestisce i pagamenti secondo la propria informativa sulla privacy.</p>
@@ -135,6 +150,8 @@
           <tr><td>Tutto ciò che è sul telefono</td><td>Finché non lo elimini o disinstalli l'app. Cronologia delle modifiche: 90 giorni. Eliminati di recente: 2 giorni di default. Registro degli errori: gli ultimi 50 errori.</td></tr>
           <tr><td>Il tuo account di sincronizzazione e i dati dell'abbonamento</td><td>Finché non elimini l'account di sincronizzazione. Nulla li elimina in automatico: se smetti di usare la sincronizzazione, restano finché non elimini l'account o non me lo chiedi.</td></tr>
           <tr><td>Il tuo accesso su un telefono</td><td>Finché non esci da quel telefono o non elimini l'account di sincronizzazione.</td></tr>
+          <tr><td>Il tuo accesso da un browser</td><td>Finché non esci da lì, non elimini l'account di sincronizzazione o non lo usi per 30 giorni.</td></tr>
+          <tr><td>Le foto cifrate nella cache di un browser</td><td>Finché non esci da lì, o non cancelli i dati del sito nel browser.</td></tr>
           <tr><td>Il tuo nome e l'appartenenza alla famiglia</td><td>Finché non esci dalla famiglia o non elimini l'account di sincronizzazione.</td></tr>
           <tr><td>Il catalogo cifrato di ogni telefono</td><td>Finché non viene eliminato il suo account o la famiglia. Un telefono che esce, o il cui proprietario lascia la famiglia, lascia lì il suo ultimo file, perché gli altri possano unirlo.</td></tr>
           <tr><td>Le foto cifrate e i dati degli inviti</td><td>Finché la famiglia non viene eliminata, cosa che avviene quando l'ultimo membro esce o elimina il suo account. Per ora, una foto che elimini nell'app resta sul server, sempre cifrata, fino ad allora.</td></tr>
@@ -161,7 +178,7 @@
       <table>
         <thead><tr><th scope="col">Chi</th><th scope="col">Per cosa</th></tr></thead>
         <tbody>
-          <tr><td>Cloudflare, Inc.</td><td>Fa funzionare il server di sincronizzazione, conserva il suo database e i file cifrati, tiene il registro del server e inoltra le email di questo dominio. Cloudflare agisce per mio conto, in base al suo accordo sul trattamento dei dati.</td></tr>
+          <tr><td>Cloudflare, Inc.</td><td>Fa funzionare il server di sincronizzazione e distribuisce la dashboard web, conserva il database del server e i file cifrati, tiene il registro del server e inoltra le email di questo dominio. Cloudflare agisce per mio conto, in base al suo accordo sul trattamento dei dati.</td></tr>
           <tr><td>Google</td><td>L'accesso, la copia della chiave della famiglia nel tuo Drive, i pagamenti e le verifiche degli abbonamenti di Google Play, e i messaggi che Google Play invia al server sugli abbonamenti (tramite Google Cloud). Google tratta questi dati secondo la propria <a href="https://policies.google.com/privacy?hl=it">informativa sulla privacy</a>.</td></tr>
           <tr><td>GitHub, Inc.</td><td>Ospita questo sito e conserva le segnalazioni create dalle email a bugs@.</td></tr>
         </tbody>
@@ -197,7 +214,7 @@
 
       <h2 id="website">Questo sito</h2>
       <p>Questo sito non usa cookie, analytics né script di terze parti, e i caratteri sono serviti dal sito stesso. È ospitato su GitHub Pages. GitHub registra gli indirizzi IP dei visitatori per motivi di sicurezza; vedi <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">le note di GitHub su Pages</a> e la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a> (in inglese).</p>
-      <p>La pagina di eliminazione dell'account su sync.unforgettablethings.app mostra il pulsante di accesso di Google, che viene caricato da Google e segue l'informativa sulla privacy di Google.</p>
+      <p>La pagina di eliminazione dell'account su sync.unforgettablethings.app e la dashboard web su app.unforgettablethings.app mostrano il pulsante di accesso di Google, che viene caricato da Google e segue l'informativa sulla privacy di Google.</p>
 
       <h2 id="changes">Modifiche a questa informativa</h2>
       <p>Quando questa informativa cambia, la nuova versione viene pubblicata su questa pagina con una nuova data di entrata in vigore. Se una modifica riguarda ciò che la sincronizzazione conserva o condivide, aggiornerò questa pagina prima di pubblicare la versione dell'app che la introduce.</p>

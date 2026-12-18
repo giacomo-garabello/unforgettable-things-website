@@ -6,6 +6,8 @@ Live at **https://unforgettablethings.app**, published by GitHub Pages from the 
 
 Plain HTML, CSS and a little JavaScript. No build step, no frameworks, no cookies, no analytics, no third-party requests.
 
+The footer links the read-only web dashboard for sync subscribers, `https://app.unforgettablethings.app`. It isn't part of this site: it's built from the app repo and served by Cloudflare (README › Web dashboard there). The privacy policy's **The web dashboard** section covers it.
+
 ## Files
 
 | file | what it is |
