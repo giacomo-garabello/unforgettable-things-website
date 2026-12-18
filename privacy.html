@@ -35,12 +35,13 @@
     <div class="wrap">
       <!--
         Written against build 106 of the app (tag build-106 in the app repo)
-        and its sync server (server/ in the same commit). When the app or the
+        and its sync server (server/ in the same commit), with the web
+        dashboard (lib/web/ and tool/web_deploy/ in the app repo, W5). When the app or the
         server changes what it stores or sends, change this page and
         it/privacy.html together, and update the effective date.
       -->
       <h1>Privacy policy</h1>
-      <p class="meta">Unforgettable Things for Android. Effective 6 November 2026.</p>
+      <p class="meta">Unforgettable Things for Android. Effective 18 December 2026.</p>
 
       <div class="summary">
         <p><strong>The short version.</strong> No ads, no analytics, no tracking. Without sync, everything you add stays on your phone, and it only leaves when you export or share something yourself.</p>
@@ -49,7 +50,7 @@
 
       <h2 id="who">Who's responsible</h2>
       <p>Unforgettable Things is made by Giacomo Garabello, an independent developer based in Italy. I'm the data controller for what this policy describes, under the EU's General Data Protection Regulation (GDPR). "I" and "me" below means the developer.</p>
-      <p>This policy covers the Android app, its sync server at sync.unforgettablethings.app, and this website. You can reach me at <a href="mailto:feedback@unforgettablethings.app">feedback@unforgettablethings.app</a>.</p>
+      <p>This policy covers the Android app, its sync server at sync.unforgettablethings.app, its web dashboard at app.unforgettablethings.app, and this website. You can reach me at <a href="mailto:feedback@unforgettablethings.app">feedback@unforgettablethings.app</a>.</p>
 
       <h2 id="phone">What the app keeps on your phone</h2>
       <p>Everything below is kept in the app's private storage on your phone. Without sync, I don't have a copy and have no way to see it.</p>
@@ -125,6 +126,20 @@
       <p>An invite is a link that works once, within 3 days. It carries the household's key after the # sign, a part of a link that browsers and apps never send to a server, so neither the sync server nor this website sees it. Anyone who opens the link in time can join and read the household's catalogue, so only send it to the person you mean to invite.</p>
       <p>The owner can remove members. When someone leaves or is removed, what they shared stays with the household, and the copy of the catalogue on their own phones stays with them.</p>
 
+      <h2 id="web">The web dashboard</h2>
+      <p>Households with sync can also look up their catalogue in a browser, at <a href="https://app.unforgettablethings.app">app.unforgettablethings.app</a>. It only reads: nothing can be added, changed or deleted there, and nothing can be bought.</p>
+      <ul>
+        <li><strong>Signing in.</strong> The page shows Google's sign-in button, loaded from Google. As with the app, the sync server checks the sign-in with Google and keeps your Google account ID and email address. A browser's sign-in can only read your household's files, and stops working after 30 days unused.</li>
+        <li><strong>The key.</strong> To open your files, the page asks Google for access to the app's hidden folder in your Drive, and reads your household's key from there, as a new phone does. The key never reaches the server.</li>
+        <li><strong>Decrypted only in your browser.</strong> The page downloads your household's encrypted files and decrypts them in the browser's memory. Your catalogue isn't saved on the computer. Photos you open are kept in the browser's cache still encrypted, so they don't download again, and they can't be seen without the key.</li>
+        <li><strong>What the browser keeps.</strong> A random ID for that browser and the encrypted photos. With Remember this computer ticked (it's off unless you tick it), also your sign-in and your household's key, locked with a key the browser makes and never lets out, not even to the page, for up to 30 days unused. Sign out deletes all of it from the browser.</li>
+        <li><strong>What the server keeps.</strong> The same as for a phone: a random ID for the browser, when it signed in, the last day it connected, and a hash of its sign-in.</li>
+        <li><strong>Your profile picture</strong> is shown from Google's servers in the page's account menu.</li>
+        <li><strong>Hosting.</strong> Cloudflare serves the page's files and, as for the server, may process your IP address to deliver them. I don't log visits. The page has no cookies, no analytics and no scripts but Google's sign-in.</li>
+      </ul>
+      <h3>What you have to trust</h3>
+      <p>A web page's code comes from its address at every visit. So someone who could change what app.unforgettablethings.app serves could send code that reads your household's key. To make that hard, the accounts that publish the page (Cloudflare, GitHub and Google Cloud) use two-factor sign-in; the page is built and published only from the app's main code branch; and it loads no third-party script but Google's sign-in, and everything else, its graphics engine included, from its own address. If you'd rather not trust a web page with your key, use the app: the dashboard is optional.</p>
+
       <h2 id="subscription">The subscription</h2>
       <p>Sync is bought through Google Play, monthly or yearly, and one member's subscription covers the whole household. Google takes the payment, so I never see your card or bank details.</p>
       <p>When you buy, the app gives Google Play your sync account's random ID (not your email), so the purchase can be matched to your account. The server checks each purchase with Google Play and acknowledges it, and Google Play tells the server about renewals, cancellations and refunds as they happen. Google also gives me sales reports and an order record for each purchase, such as the order number, plan, price, date and country, which I keep as long as tax law requires. Google handles payments under its own privacy policy.</p>
@@ -136,6 +151,8 @@
           <tr><td>Everything on your phone</td><td>Until you delete it or uninstall the app. Change history: 90 days. Recently deleted: 2 days by default. Error log: the last 50 errors.</td></tr>
           <tr><td>Your sync account and subscription records</td><td>Until you delete your sync account. Nothing deletes them automatically: if you stop using sync, they stay until you delete the account or ask me to.</td></tr>
           <tr><td>Your sign-in on a phone</td><td>Until you sign out on that phone or delete your sync account.</td></tr>
+          <tr><td>Your sign-in in a browser</td><td>Until you sign out there, delete your sync account, or don't use it for 30 days.</td></tr>
+          <tr><td>Encrypted photos in a browser's cache</td><td>Until you sign out there, or clear the browser's data for the site.</td></tr>
           <tr><td>Your name and household membership</td><td>Until you leave the household or delete your sync account.</td></tr>
           <tr><td>Each phone's encrypted catalogue</td><td>Until its account is deleted or the household is. A phone that signs out, or whose owner leaves the household, leaves its last file there for the others to merge.</td></tr>
           <tr><td>Encrypted photos and invite records</td><td>Until the household is deleted, which happens when its last member leaves or deletes their account. For now, a photo you delete in the app stays on the server, still encrypted, until then.</td></tr>
@@ -162,7 +179,7 @@
       <table>
         <thead><tr><th scope="col">Who</th><th scope="col">What for</th></tr></thead>
         <tbody>
-          <tr><td>Cloudflare, Inc.</td><td>Runs the sync server, stores its database and the encrypted files, keeps the server's log, and forwards email for this domain. Cloudflare works on my behalf, under its data processing agreement.</td></tr>
+          <tr><td>Cloudflare, Inc.</td><td>Runs the sync server and serves the web dashboard, stores the server's database and the encrypted files, keeps the server's log, and forwards email for this domain. Cloudflare works on my behalf, under its data processing agreement.</td></tr>
           <tr><td>Google</td><td>Sign-in, the copy of the household key in your Drive, Google Play's payments and subscription checks, and the messages Google Play sends the server about subscriptions (through Google Cloud). Google handles these under its own <a href="https://policies.google.com/privacy">privacy policy</a>.</td></tr>
           <tr><td>GitHub, Inc.</td><td>Hosts this website, and stores the issues made from emails to bugs@.</td></tr>
         </tbody>
@@ -198,7 +215,7 @@
 
       <h2 id="website">This website</h2>
       <p>This site has no cookies, no analytics and no third-party scripts, and its fonts are served from the site itself. It's hosted on GitHub Pages. GitHub logs visitors' IP addresses for security; see <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub's notes on Pages</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
-      <p>The account deletion page on sync.unforgettablethings.app shows Google's sign-in button, which is loaded from Google and covered by Google's privacy policy.</p>
+      <p>The account deletion page on sync.unforgettablethings.app and the web dashboard at app.unforgettablethings.app show Google's sign-in button, which is loaded from Google and covered by Google's privacy policy.</p>
 
       <h2 id="changes">Changes to this policy</h2>
       <p>When this policy changes, the new version is posted on this page with a new effective date. If a change affects what sync stores or shares, I'll update this page before the app version that makes the change is released.</p>
